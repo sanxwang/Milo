@@ -5,7 +5,7 @@ import { teaDetectiveQuestions, teaDetectiveRewards } from '../data/questions';
 import { storage } from '../utils/helpers';
 import { RainbowLoader, pageVariants, containerVariants, itemVariants } from '../components/Animations';
 
-export function TeaDetectivePage({ onNavigate, onBack }) {
+export function TeaDetectivePage({ onNavigate, onBack, character = 'brendon' }) {
   const [stage, setStage] = useState('intro');
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [score, setScore] = useState(0);
@@ -180,7 +180,7 @@ export function TeaDetectivePage({ onNavigate, onBack }) {
             animate={{ opacity: [0.6, 1, 0.6] }}
             transition={{ duration: 2, repeat: Infinity }}
           >
-            <BrendonCharacter expression="peek" size="lg" animate={true} />
+            <BrendonCharacter character={character} expression="peek" size="lg" animate={true} />
           </motion.div>
         </motion.div>
 
@@ -381,7 +381,7 @@ export function TeaDetectivePage({ onNavigate, onBack }) {
             animate={{ opacity: [0.6, 1, 0.6] }}
             transition={{ duration: 2, repeat: Infinity }}
           >
-            <BrendonCharacter expression="confused" size="sm" animate={true} />
+            <BrendonCharacter character={character} expression="confused" size="sm" animate={true} />
           </motion.div>
         </motion.div>
 
@@ -535,7 +535,7 @@ export function TeaDetectivePage({ onNavigate, onBack }) {
             animate={{ rotate: [0, 5, -5, 0] }}
             transition={{ duration: 2, repeat: Infinity }}
           >
-            <BrendonCharacter expression="celebrate" size="md" animate={true} />
+            <BrendonCharacter character={character} expression="celebrate" size="md" animate={true} />
           </motion.div>
         </motion.div>
 

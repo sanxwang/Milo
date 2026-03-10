@@ -5,7 +5,7 @@ import { teaMenu } from '../data/teas';
 import { randomUtils } from '../utils/helpers';
 import { RainbowLoader, pageVariants, fadeInVariants } from '../components/Animations';
 
-export function FortuneTellingPage({ onNavigate, onBack }) {
+export function FortuneTellingPage({ onNavigate, onBack, character = 'brendon' }) {
   const [stage, setStage] = useState('ready'); // ready, loading, result
   const [result, setResult] = useState(null);
   
@@ -200,7 +200,7 @@ export function FortuneTellingPage({ onNavigate, onBack }) {
             </motion.div>
 
             <motion.div style={{ marginTop: '60px' }}>
-              <BrendonCharacter expression="sparkle" size="lg" animate={true} />
+              <BrendonCharacter character={character} expression="sparkle" size="lg" animate={true} />
               <p style={{
                 fontSize: '18px',
                 color: '#333',
@@ -229,7 +229,7 @@ export function FortuneTellingPage({ onNavigate, onBack }) {
             </motion.p>
             <RainbowLoader size={150} />
             <motion.div style={{ marginTop: '80px' }}>
-              <BrendonCharacter expression="confused" size="lg" animate={true} />
+              <BrendonCharacter character={character} expression="confused" size="lg" animate={true} />
             </motion.div>
           </>
         )}

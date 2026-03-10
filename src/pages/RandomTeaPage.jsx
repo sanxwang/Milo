@@ -5,7 +5,7 @@ import { teaMenu } from '../data/teas';
 import { randomUtils } from '../utils/helpers';
 import { RainbowLoader, pageVariants } from '../components/Animations';
 
-export function RandomTeaPage({ onNavigate, onBack }) {
+export function RandomTeaPage({ onNavigate, onBack, character = 'brendon' }) {
   const [stage, setStage] = useState('ready');
   const [spinning, setSpinning] = useState(false);
   const [result, setResult] = useState(null);
@@ -208,7 +208,7 @@ export function RandomTeaPage({ onNavigate, onBack }) {
             </motion.div>
 
             <motion.div style={{ marginTop: '60px' }}>
-              <BrendonCharacter expression="smirk" size="lg" animate={true} />
+              <BrendonCharacter character={character} expression="smirk" size="lg" animate={true} />
               <p style={{
                 fontSize: '18px',
                 color: '#333',
@@ -274,7 +274,7 @@ export function RandomTeaPage({ onNavigate, onBack }) {
               <RainbowLoader size={100} />
             </div>
             <motion.div style={{ marginTop: '80px' }}>
-              <BrendonCharacter expression="confused" size="lg" animate={true} />
+              <BrendonCharacter character={character} expression="confused" size="lg" animate={true} />
             </motion.div>
           </>
         )}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { HomePage } from './pages/HomePage';
 import { FortuneTellingPage } from './pages/FortuneTellingPage';
 import { RandomTeaPage } from './pages/RandomTeaPage';
@@ -6,10 +6,24 @@ import { RoastRecommendationPage } from './pages/RoastRecommendationPage';
 import { PersonalityTestPage } from './pages/PersonalityTestPage';
 import { TeaDetectivePage } from './pages/TeaDetectivePage';
 import { ConfirmOrderPage } from './pages/ConfirmOrderPage';
+import { WaitingGamePage } from './pages/WaitingGamePage';
+import { storage } from './utils/helpers';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
   const [selectedTea, setSelectedTea] = useState(null);
+  const [selectedCharacter, setSelectedCharacter] = useState('brendon');
+  
+  useEffect(() => {
+    // 从本地存储加载角色选择
+    const savedCharacter = storage.getSelectedCharacter();
+    setSelectedCharacter(savedCharacter);
+  }, []);
+  
+  const handleCharacterChange = (character) => {
+    setSelectedCharacter(character);
+    storage.setSelectedCharacter(character);
+  };
   
   const handleNavigate = (page, data = null) => {
     if (data) {
@@ -44,31 +58,68 @@ function App() {
         overscrollBehavior: 'contain'
       }}>
         {currentPage === 'home' && (
-          <HomePage onNavigate={handleNavigate} />
+          <HomePage 
+            onNavigate={handleNavigate} 
+            character={selectedCharacter}
+            onCharacterChange={handleCharacterChange}
+          />
         )}
         
         {currentPage === 'fortune' && (
-          <FortuneTellingPage onNavigate={handleNavigate} onBack={handleBack} />
+          <FortuneTellingPage 
+            character={selectedCharacter}
+            onNavigate={handleNavigate} 
+            onBack={handleBack} 
+          />
         )}
         
         {currentPage === 'random' && (
-          <RandomTeaPage onNavigate={handleNavigate} onBack={handleBack} />
+          <RandomTeaPage 
+            character={selectedCharacter}
+            onNavigate={handleNavigate} 
+            onBack={handleBack} 
+          />
         )}
         
         {currentPage === 'roast' && (
-          <RoastRecommendationPage onNavigate={handleNavigate} onBack={handleBack} />
+          <RoastRecommendationPage 
+            character={selectedCharacter}
+            onNavigate={handleNavigate} 
+            onBack={handleBack} 
+          />
         )}
         
         {currentPage === 'personality' && (
-          <PersonalityTestPage onNavigate={handleNavigate} onBack={handleBack} />
+          <PersonalityTestPage 
+            character={selectedCharacter}
+            onNavigate={handleNavigate} 
+            onBack={handleBack} 
+          />
         )}
         
         {currentPage === 'detective' && (
-          <TeaDetectivePage onNavigate={handleNavigate} onBack={handleBack} />
+          <TeaDetectivePage 
+            character={selectedCharacter}
+            onNavigate={handleNavigate} 
+            onBack={handleBack} 
+          />
+        )}
+        
+        {currentPage === 'waiting' && (
+          <WaitingGamePage 
+            character={selectedCharacter}
+            onNavigate={handleNavigate} 
+            onBack={handleBack} 
+          />
         )}
         
         {currentPage === 'confirm' && (
-          <ConfirmOrderPage tea={selectedTea} onBack={handleBack} onNavigate={handleNavigate} />
+          <ConfirmOrderPage 
+            character={selectedCharacter}
+            tea={selectedTea} 
+            onBack={handleBack} 
+            onNavigate={handleNavigate} 
+          />
         )}
       </div>
     </div>

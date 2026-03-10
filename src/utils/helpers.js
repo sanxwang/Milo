@@ -27,6 +27,18 @@ export const storage = {
   
   getResults() {
     return JSON.parse(localStorage.getItem('brendon_results') || '{}');
+  },
+  
+  // 角色管理
+  getSelectedCharacter() {
+    const character = localStorage.getItem('brendon_selected_character');
+    return character || 'brendon'; // 默认为 brendon
+  },
+  
+  setSelectedCharacter(character) {
+    if (['brendon', 'milo'].includes(character)) {
+      localStorage.setItem('brendon_selected_character', character);
+    }
   }
 };
 

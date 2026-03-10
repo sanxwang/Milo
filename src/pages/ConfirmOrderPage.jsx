@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Button, BrendonCharacter } from '../components/UI';
 import { pageVariants } from '../components/Animations';
 
-export function ConfirmOrderPage({ tea, onBack, onNavigate }) {
+export function ConfirmOrderPage({ tea, onBack, onNavigate, character = 'brendon' }) {
   if (!tea) {
     return (
       <motion.div 
@@ -157,7 +157,7 @@ export function ConfirmOrderPage({ tea, onBack, onNavigate }) {
           animate={{ rotate: [0, 5, -5, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
-          <BrendonCharacter expression="celebrate" size="md" animate={true} />
+          <BrendonCharacter character={character} expression="celebrate" size="md" animate={true} />
         </motion.div>
       </motion.div>
 

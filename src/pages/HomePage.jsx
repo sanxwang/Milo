@@ -1,15 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Button, BrendonCharacter } from '../components/UI';
+import { Button, BrendonCharacter, CharacterSwitcher } from '../components/UI';
 import { storage } from '../utils/helpers';
 import { pageVariants, containerVariants, itemVariants } from '../components/Animations';
 
-export function HomePage({ onNavigate }) {
+export function HomePage({ onNavigate, character = 'brendon', onCharacterChange }) {
   const [userLevel, setUserLevel] = useState(1);
   
   useEffect(() => {
     setUserLevel(storage.getUserLevel());
   }, []);
+  
+  const getCharacterTitle = () => {
+    if (character === 'milo') {
+      return { main: 'Milo 🧋', sub: '奶茶工作室', desc: '😊 我在这里等你，选一个游戏一起玩吧！' };
+    }
+    return { main: 'Brendon 🧋', sub: '奶茶研究所', desc: '😏 老板让我推荐奶茶，但我更想和你玩游戏...\n选择你的冒险吧！' };
+  };
+  
+  const title = getCharacterTitle();
   
   return (
     <motion.div
@@ -25,10 +34,28 @@ export function HomePage({ onNavigate }) {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '60px',
-        overflow: 'hidden'
+        padding: '60px 40px',
+        overflow: 'hidden',
+        position: 'relative'
       }}
     >
+      {/* 角色切换器 - 顶部 */}
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
+        style={{
+          position: 'absolute',
+          top: '30px',
+          right: '40px'
+        }}
+      >
+        <CharacterSwitcher 
+          currentCharacter={character}
+          onCharacterChange={onCharacterChange}
+        />
+      </motion.div>
+
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -52,7 +79,7 @@ export function HomePage({ onNavigate }) {
             marginBottom: '10px',
             textShadow: '0 2px 4px rgba(255, 255, 255, 0.3)'
           }}>
-            Brendon 🧋
+            {title.main}
           </h1>
           <p style={{
             fontSize: '24px',
@@ -60,7 +87,7 @@ export function HomePage({ onNavigate }) {
             fontWeight: 'bold',
             opacity: 0.8
           }}>
-            奶茶研究所
+            {title.sub}
           </p>
         </motion.div>
 
@@ -75,13 +102,14 @@ export function HomePage({ onNavigate }) {
             fontSize: '18px',
             color: '#333',
             fontWeight: '500',
-            lineHeight: '1.6'
+            lineHeight: '1.6',
+            whiteSpace: 'pre-line'
           }}>
-            😏 老板让我推荐奶茶，但我更想和你玩游戏...\n选择你的冒险吧！
+            {title.desc}
           </p>
         </motion.div>
 
-        {/* Menu Grid - 2x3 */}
+        {/* Menu Grid - 3x3 */}
         <motion.div
           variants={containerVariants}
           initial="initial"
@@ -122,10 +150,16 @@ export function HomePage({ onNavigate }) {
             <MenuOption 
               icon="🤫"
               title="侦探"
-              desc={`Lv${userLevel}`}
+              desc={`秘密Lv${userLevel}`}
               onClick={() => onNavigate('detective')}
             />
           )}
+          <MenuOption 
+            icon="🍵"
+            title="秘密"
+            desc="等餐窃窃私语"
+            onClick={() => onNavigate('waiting')}
+          />
           <MenuOption 
             icon="⭐"
             title="等级"
@@ -141,7 +175,12 @@ export function HomePage({ onNavigate }) {
           transition={{ duration: 2, repeat: Infinity }}
           style={{ marginTop: '40px' }}
         >
-          <BrendonCharacter expression="smirk" size="lg" animate={true} />
+          <BrendonCharacter 
+            character={character}
+            expression="smirk" 
+            size="lg" 
+            animate={true} 
+          />
         </motion.div>
       </motion.div>
     </motion.div>

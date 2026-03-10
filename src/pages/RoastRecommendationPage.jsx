@@ -5,7 +5,7 @@ import { brendonCopy } from '../data/brendon';
 import { teaMenu } from '../data/teas';
 import { RainbowLoader, pageVariants, containerVariants, itemVariants } from '../components/Animations';
 
-export function RoastRecommendationPage({ onNavigate, onBack }) {
+export function RoastRecommendationPage({ onNavigate, onBack, character = 'brendon' }) {
   const [stage, setStage] = useState('select'); // select, loading, result
   const [selectedMood, setSelectedMood] = useState(null);
   const [result, setResult] = useState(null);
@@ -181,7 +181,7 @@ export function RoastRecommendationPage({ onNavigate, onBack }) {
         </motion.p>
         <RainbowLoader size={150} />
         <motion.div style={{ marginTop: '80px' }}>
-          <BrendonCharacter expression="smirk" size="lg" animate={true} />
+          <BrendonCharacter character={character} expression="smirk" size="lg" animate={true} />
         </motion.div>
         <motion.button
           onClick={onBack}
@@ -297,7 +297,7 @@ export function RoastRecommendationPage({ onNavigate, onBack }) {
         </motion.div>
 
         <motion.div>
-          <BrendonCharacter expression="smirk" size="lg" animate={true} />
+          <BrendonCharacter character={character} expression="smirk" size="lg" animate={true} />
           <p style={{
             fontSize: '18px',
             color: '#333',

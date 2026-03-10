@@ -5,7 +5,7 @@ import { personalityQuestions } from '../data/questions';
 import { teaMenu, teaPersonalities } from '../data/teas';
 import { RainbowLoader, pageVariants, containerVariants, itemVariants } from '../components/Animations';
 
-export function PersonalityTestPage({ onNavigate, onBack }) {
+export function PersonalityTestPage({ onNavigate, onBack, character = 'brendon' }) {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [scores, setScores] = useState({});
   const [showResult, setShowResult] = useState(false);
@@ -359,7 +359,7 @@ export function PersonalityTestPage({ onNavigate, onBack }) {
         </motion.div>
 
         <motion.div>
-          <BrendonCharacter expression="confused" size="lg" animate={true} />
+          <BrendonCharacter character={character} expression="confused" size="lg" animate={true} />
           <p style={{
             fontSize: '18px',
             color: '#333',

@@ -1,15 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-// Brendon 角色卡
-export function BrendonCharacter({ expression = 'smirk', size = 'md', animate = true }) {
+// 角色表达库
+export function BrendonCharacter({ character = 'brendon', expression = 'smirk', size = 'md', animate = true }) {
   const sizes = {
     sm: { fontSize: '60px' },
     md: { fontSize: '100px' },
     lg: { fontSize: '150px' }
   };
   
-  const expressions = {
+  // Brendon (男) - 调皮淘气的表情
+  const brendonExpressions = {
     smirk: '😏',
     whisper: '🤫',
     clap: '👏',
@@ -19,8 +20,26 @@ export function BrendonCharacter({ expression = 'smirk', size = 'md', animate = 
     sparkle: '✨',
     cool: '😎',
     confused: '🤔',
-    excited: '🤩'
+    excited: '🤩',
+    celebrate: '🎉'
   };
+  
+  // Milo (女) - 温柔优雅的表情
+  const miloExpressions = {
+    smirk: '😊',
+    whisper: '🤫',
+    clap: '👏',
+    face_palm: '😌',
+    shocked: '😲',
+    peek: '👀',
+    sparkle: '✨',
+    cool: '😎',
+    confused: '🤔',
+    excited: '😍',
+    celebrate: '🎊'
+  };
+  
+  const expressions = character === 'milo' ? miloExpressions : brendonExpressions;
   
   return (
     <motion.div
@@ -227,3 +246,62 @@ export function ResultCard({ title, content, emoji, action = null }) {
     </motion.div>
   );
 }
+
+// 角色切换器
+export function CharacterSwitcher({ currentCharacter = 'brendon', onCharacterChange }) {
+  const characters = [
+    { id: 'brendon', name: 'Brendon', emoji: '👨', color: '#667eea' },
+    { id: 'milo', name: 'Milo', emoji: '👩', color: '#ff6b9d' }
+  ];
+  
+  return (
+    <div style={{
+      display: 'flex',
+      gap: '12px',
+      justifyContent: 'center',
+      alignItems: 'center',
+      padding: '12px 20px',
+      background: 'rgba(255, 255, 255, 0.15)',
+      borderRadius: '20px',
+      backdropFilter: 'blur(10px)',
+      border: '1px solid rgba(255, 255, 255, 0.2)'
+    }}>
+      <span style={{
+        fontSize: '14px',
+        fontWeight: 'bold',
+        color: '#333',
+        marginRight: '8px'
+      }}>
+        选择角色:
+      </span>
+      {characters.map(char => (
+        <motion.button
+          key={char.id}
+          onClick={() => onCharacterChange(char.id)}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          style={{
+            padding: '8px 16px',
+            borderRadius: '12px',
+            border: currentCharacter === char.id ? `2px solid ${char.color}` : 'none',
+            background: currentCharacter === char.id 
+              ? `${char.color}22` 
+              : 'rgba(255, 255, 255, 0.1)',
+            color: '#333',
+            cursor: 'pointer',
+            fontWeight: 'bold',
+            fontSize: '14px',
+            transition: 'all 0.3s',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px'
+          }}
+        >
+          <span style={{ fontSize: '18px' }}>{char.emoji}</span>
+          {char.name}
+        </motion.button>
+      ))}
+    </div>
+  );
+}
+
