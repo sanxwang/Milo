@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+npm-debug.log
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build
+build/
+dist/
+coverage/
+
+# Cache
+.cache/
+.eslintcache
